@@ -27,3 +27,15 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Files:*
+    - The number of top players is read from `CALLLEN` (seconds between balls), limited to 1..20; `EGOCNT` is never read.
+    - `sau:bingo` and `sau:addcrd` trust the client: the server checks neither the card nor the amount of credits.
+    - `INFBG.DAT` is not closed at shutdown.
+
